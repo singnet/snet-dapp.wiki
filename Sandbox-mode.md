@@ -24,10 +24,9 @@
         ```
         protoc \
         --plugin=protoc-gen-ts=./node_modules/.bin/protoc-gen-ts \
-        --js_out=import_style=commonjs,binary:my-generated-code,namespace_prefix=<uniq_name_space> \
-        --ts_out=service=true:my-generated-code \
-        -I ./my-protos \
-        my-protos/*.proto
+        --js_out=import_style=commonjs,binary,namespace_prefix=<uniq_name_space>:. \
+        --ts_out=service=true:. \
+        example_service.proto
         ```
 
         <uniq_name_sapce> should be a combination of `package_name` + `org_id` + `service_id`.
