@@ -19,7 +19,19 @@
 3. Building the custom ui
     1. Generate `js` stubs from `.proto` files
 
-        For the custom ui to talk to the services on SingularityNET platform via the DApp, we are using [gRPC-web](https://github.com/improbable-eng/grpc-web) by improbable-eng. Follow the steps mentioned at the official [documentation](https://github.com/improbable-eng/grpc-web/blob/master/client/grpc-web/docs/code-generation.md) to generate `js stubs` from `.proto` definitions.
+        For the custom ui to talk to the services on SingularityNET platform via the DApp, we are using [gRPC-web](https://github.com/improbable-eng/grpc-web) by improbable-eng. Apart from the steps mentioned at the official [documentation](https://github.com/improbable-eng/grpc-web/blob/master/client/grpc-web/docs/code-generation.md) to generate `js stubs` from `.proto` definitions, you also need to provide the `namespace_prefix` flag to the generator. Here is an example which illustrates the usage
+
+        ```
+        protoc \
+        --plugin=protoc-gen-ts=./node_modules/.bin/protoc-gen-ts \
+        --js_out=import_style=commonjs,binary:my-generated-code,namespace_prefix=<uniq_name_space> \
+        --ts_out=service=true:my-generated-code \
+        -I ./my-protos \
+        my-protos/*.proto
+        ```
+
+        <uniq_name_sapce> should be a combination of `package_name` + `org_id` + `service_id`.
+For the following [proto file](https://github.com/singnet/example-service/blob/master/service/service_spec/example_service.proto) with `org_id=snet` and `service_id=example-service` the namespace_prefix would be `example_service_snet_example_service`.
 
     2. You need build the custom UI following the steps
 
