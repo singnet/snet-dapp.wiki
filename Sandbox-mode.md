@@ -29,7 +29,7 @@
         example_service.proto
         ```
 
-        <uniq_name_sapce> should be a combination of `package_name` + `org_id` + `service_id`.
+        <uniq_name_space> should be a combination of `package_name` + `org_id` + `service_id`.
 For the following [proto file](https://github.com/singnet/example-service/blob/master/service/service_spec/example_service.proto) with `org_id=snet` and `service_id=example-service` the namespace_prefix would be `example_service_snet_example_service`. <br />
         PS: All the `-` should be replaced by `_`.
     2. You need build the custom UI following the steps
